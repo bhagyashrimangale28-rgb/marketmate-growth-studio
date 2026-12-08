@@ -28,3 +28,10 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## Project rules
+- App data persists in browser localStorage via src/lib/store.ts (no backend database); read it only through useAppData() to avoid hydration mismatch.
+- AI calls go through the generateAI server function (src/lib/ai.functions.ts → ai.server.ts) using Gemini on the Lovable AI Gateway; prompts stay server-side.
+- Demo Mode output comes from src/lib/demo.ts and is always shown with a "Demo Mode sample" badge.
+- Campaign metrics are simulated deterministically by simulateMetrics(); UI must label them simulated.
+- src/components/ui/chart.tsx was removed (incompatible with recharts v3); use recharts directly.
